@@ -1,0 +1,82 @@
+[run]
+evaluations = 30
+initial_points = 4
+
+[driver]
+target = "driver.py:SuguiDriver"
+
+[driver.options]
+url = "http://127.0.0.1:8600"
+measurement_system = "fc5_pico"
+expected_cup = "FCQ"
+stale_after_s = 10.0
+timeout_s = 90.0
+
+[objective]
+direction = "maximize"
+unit = "A"
+samples = 12
+sample_interval_s = 0.1
+aggregate = "mean"
+
+[settle]
+tolerance = 1.0
+timeout_s = 60.0
+poll_s = 0.5
+dwell_s = 1.5
+
+[optimizer]
+cost_alpha = 0.5
+
+[safety]
+restore = "best"
+setpoint_tolerance = 0.05
+
+[[parameters]]
+id = "caen/0.4"
+name = "QMF Steer Lower"
+lower = 0.0
+upper = 100.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "caen/0.5"
+name = "QMF Steer Upper"
+lower = 0.0
+upper = 100.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "caen/0.6"
+name = "QMF Lens Plate"
+lower = 0.0
+upper = 250.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "caen/3.10"
+name = "QBFront"
+lower = 0.0
+upper = 150.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "caen/3.12"
+name = "LeftLens"
+lower = 0.0
+upper = 100.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "caen/3.6"
+name = "BackLens"
+lower = 150.0
+upper = 340.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "caen/3.9"
+name = "QBBackLeft"
+lower = 150.0
+upper = 300.0
+rate_per_s = 100.0

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "turbean"
+version = "0.1.0"
+description = "Trust-region Bayesian tuning of live experimental apparatus"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy>=1.26", "torch>=2.1", "botorch>=0.12"]
+
+[project.optional-dependencies]
+visa = ["pyvisa>=1.14"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+turbean = "turbean.cli:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/turbean", "agents", "docs/config.md", "examples"]
+dev-mode-dirs = ["src"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+"agents" = "turbean/_bundle/agents"
+"docs" = "turbean/_bundle/docs"
+"examples" = "turbean/_bundle/examples"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["B027"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore::botorch.exceptions.warnings.InputDataWarning",
+    "ignore::linear_operator.utils.warnings.NumericalWarning",
+    "ignore:`torch.jit.script` is deprecated:DeprecationWarning",
+]

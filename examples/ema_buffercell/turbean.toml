@@ -1,0 +1,119 @@
+[run]
+evaluations = 30
+initial_points = 6
+
+[driver]
+target = "driver.py:BufferCellDriver"
+
+[driver.options]
+crate_ip = "192.168.1.50"
+picoammeter = "GPIB0::22::0::INSTR"
+sample_interval_s = 0.1
+
+[objective]
+direction = "maximize"
+unit = "A"
+samples = 81
+sample_interval_s = 0.1
+aggregate = "ema"
+ema_alpha = 0.05
+
+[settle]
+tolerance = 1.0
+timeout_s = 30.0
+poll_s = 0.1
+
+[optimizer]
+cost_alpha = 0.5
+
+[safety]
+restore = "best"
+restore_on_fault = true
+setpoint_tolerance = 2.0
+objective_floor = 1e-12
+collapse_fraction = 0.2
+collapse_samples = 20
+
+[[parameters]]
+id = "801"
+name = "QB Back Left"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "901"
+name = "QB Back Right"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "900"
+name = "QB Front Left"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "800"
+name = "QB Front Right"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "802"
+name = "QB Lens 1"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "902"
+name = "QB Lens 2"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "803"
+name = "Extractor"
+lower = 0.0
+upper = 1300.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "904"
+name = "Lens 2"
+lower = 0.0
+upper = 1200.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "807"
+name = "Steer Up"
+lower = 0.0
+upper = 500.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "805"
+name = "Steer Down"
+lower = 0.0
+upper = 500.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "804"
+name = "Steer Left"
+lower = 0.0
+upper = 500.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "806"
+name = "Steer Right"
+lower = 0.0
+upper = 500.0
+rate_per_s = 100.0

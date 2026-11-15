@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>turbean</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>turbean</h1>
+      <span id="config-path" class="muted"></span>
+      <span id="state" class="pill">connecting</span>
+    </header>
+    <main>
+      <div class="card actionbar">
+        <div class="progress">
+          <span id="progress-label">Ready</span>
+          <progress id="progress" value="0" max="1"></progress>
+          <span id="eta" class="hint"></span>
+        </div>
+        <label>Run purpose <input id="intent" placeholder="Optional description" /></label>
+        <button id="start" class="primary">Start tuning</button>
+        <button id="stop" class="danger" disabled>Stop</button>
+      </div>
+      <p id="message" role="status"></p>
+
+      <section class="card settings">
+        <h2>Setup</h2>
+        <div class="controls">
+          <label>Evaluations <input id="evaluations" type="number" min="1" step="1" /></label>
+          <label>Initial points <input id="initial-points" type="number" min="1" step="1" /></label>
+          <label>Samples per evaluation <input id="samples" type="number" min="1" step="1" /></label>
+          <label>Aggregate
+            <select id="aggregate"><option value="mean">Mean</option><option value="ema">EMA</option></select>
+          </label>
+          <label>On finish or stop
+            <select id="restore">
+              <option value="best">Restore best</option>
+              <option value="initial">Restore initial</option>
+              <option value="leave">Leave last</option>
+            </select>
+          </label>
+          <label class="inline"><input id="restore-on-fault" type="checkbox" />Restore after a fault</label>
+          <label>Learn from run <select id="seed-from"></select></label>
+        </div>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Use</th><th>Parameter</th><th>Current</th><th>Readback</th>
+                <th>Lower</th><th>Upper</th><th>Start</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="parameters"></tbody>
+          </table>
+        </div>
+        <p class="hint">Unused parameters are never touched. Hold keeps a parameter at its start value. A blank start keeps the value the apparatus has when the run begins.</p>
+        <div class="controls">
+          <button id="read">Read apparatus</button>
+          <label class="file">Import TOML <input id="import" type="file" accept=".toml" /></label>
+          <button id="export">Export TOML</button>
+          <button id="reset">Reset to file</button>
+        </div>
+        <details>
+          <summary>Objective, settle, optimizer, safety and driver settings</summary>
+          <textarea id="advanced" rows="18" spellcheck="false"></textarea>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Run <span id="run-label" class="muted"></span></h2>
+        <div id="stats" class="controls"></div>
+        <div class="table">
+          <table>
+            <thead>
+              <tr><th>Parameter</th><th>Pre-run</th><th>Best</th><th>Change</th><th>Last evaluated</th><th>Bounds</th></tr>
+            </thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <div class="plots">
+          <div><h3 id="objective-title">Objective</h3><canvas id="objective-plot"></canvas></div>
+          <div><h3>Parameters · fraction of range</h3><canvas id="parameter-plot"></canvas></div>
+        </div>
+        <p id="legend" class="legend"></p>
+        <details>
+          <summary>Evaluations</summary>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Phase</th><th>Value</th><th>Standard error</th><th>Settle s</th><th>Model s</th><th>Total s</th><th>Trust region</th></tr>
+              </thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="controls">
+          <label>Saved run <select id="history"></select></label>
+          <button id="view">View run</button>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

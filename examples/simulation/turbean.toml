@@ -1,0 +1,52 @@
+[run]
+evaluations = 30
+initial_points = 6
+
+[driver]
+target = "turbean.simulation:SimulatedDriver"
+
+[driver.options]
+start = { focus = 200.0, steer_x = 40.0, steer_y = -30.0, extract = 900.0 }
+optimum = { focus = 260.0, steer_x = 10.0, steer_y = 0.0, extract = 980.0 }
+width = { focus = 60.0, steer_x = 25.0, steer_y = 25.0, extract = 150.0 }
+peak = 1e-10
+noise = 3e-12
+rate_per_s = 100.0
+sample_interval_s = 0.1
+
+[objective]
+unit = "A"
+samples = 20
+sample_interval_s = 0.1
+aggregate = "mean"
+
+[settle]
+tolerance = 0.5
+poll_s = 0.1
+
+[safety]
+setpoint_tolerance = 0.5
+
+[[parameters]]
+id = "focus"
+lower = 0.0
+upper = 500.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "steer_x"
+lower = -100.0
+upper = 100.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "steer_y"
+lower = -100.0
+upper = 100.0
+rate_per_s = 100.0
+
+[[parameters]]
+id = "extract"
+lower = 500.0
+upper = 1500.0
+rate_per_s = 100.0
