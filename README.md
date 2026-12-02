@@ -1,7 +1,7 @@
 # turbean Optimizer
-## Turbo Bean Optimizer
+## Turbo Beam Optimizer
 
-This is the generalized implementation of the Turbo Bean Optimizer for tuning experimental.
+This is the generalized implementation of the Turbo Beam Optimizer for tuning experiments.
 Originally, it was designed to tune electrode voltages against a Faraday cup current in
 our Spectroscopy experimental setup at [EMA Lab](https://www.garciaruizlab.com/) MIT: https://arxiv.org/abs/2610.30522.
 
@@ -85,7 +85,7 @@ turbean gui examples/simulation/turbean.toml
 ## Output
 
 Every run writes a directory under `runs/` with the configuration, one
-record per evaluation, the best point and how the run ended. A later run
+record per evaluation, the best point, and how the run ended. A later run
 can learn from it with `--seed-from runs/<run_id>`.
 
 ## Tests
